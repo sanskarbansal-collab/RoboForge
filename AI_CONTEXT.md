@@ -6,6 +6,8 @@ The working prototype teaches one debugging task. A student watches a two-wheel 
 
 Read the [demo](README.md), [progress](docs/PROGRESS.md) and [requirements](docs/REQUIREMENTS.md). Trace a run through [the workspace](src/main.tsx), [worker](src/worker.ts), [engine](src/engine.ts) and [sketch](firmware/StopLab/StopLab.ino). Run `npm test` and `npm run build` for a baseline.
 
+Keep the ten supporting Markdown files and the root README together. Group related changes into small, meaningful commits. Keep this early prototype focused on the [first lab](docs/FIRST_LAB.md).
+
 ## Current limits and next checks
 
 - D03 passed for the starter programs. D06 and D07 describe the local execution model and student views. D08 updates what the public repository contains.

@@ -19,6 +19,8 @@ Open the address printed by Vite.
 
 ## Try the lesson
 
+Want to work out the answer yourself? Start with the [first lab worksheet](docs/FIRST_LAB.md).
+
 1. Leave the starting distance at **80 cm** and the brake distance at **4 cm**. Select **Run rover**. All three attempts finish too close to the wall.
 2. Choose **First brake**. Move the replay slider back a little. Watch the sensor reading and both motor commands change together.
 3. Set the brake distance to **20 cm**. Run again. Compare the old and new gaps for all three starts.
