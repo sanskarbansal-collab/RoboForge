@@ -28,3 +28,23 @@ A class can complete the initial exercise without accounts. Compare an in-memory
 28 December 2026 · Project maintainer · Proposed
 
 For a missing motor, consider changing a supported template, importing geometry or writing a new behavioural model. Prefer editable speed and wheel radius after the first lesson passes. This helps students approximate similar kits. A mesh alone describes shape. A part with different electrical behaviour requires a separately tested model. Revisit when pilot users identify a specific unsupported part.
+
+## D06 • Offline firmware trial
+30 December 2026 · Engineering · Implemented for the first prototype
+
+D03 passed in the Node test runner with AVR8js. Bundle 34 Uno HEX files compiled from the same sketch with different integer thresholds. A worker runs the chosen firmware against a simplified ultrasonic sensor and straight lane. This avoids accepting untrusted source on a public compile server. The cost is a restricted editor. Support local Uno HEX import for other experiments within the same pin model. Revisit full source editing after a separate isolated build service is tested.
+
+Use React and TypeScript for the workbench. A lightweight SVG renders the track from recorded samples. Its labels and robot parts can be inspected individually. Revisit Canvas or 3D if scene complexity grows.
+
+## D07 • Separate student views and separate public submission
+30 December 2026 · Project owner and engineering · Implemented locally
+
+For the first lesson, a side view shows the front bumper against a ruler, a striped target and a wall. Keep the sensor pin exercise and program preview one click away. The two numbered choices precede a single Run rover button. The selected lane runs first while the others finish. A live comparison shows previous and current gaps. This adds navigation for advanced users, so measure whether first-time students can explain the stop and find Wiring unassisted.
+
+The first submission kept the ten foundation documents in a separate Git history. D08 supersedes that publication boundary.
+
+## D08 • Include the working prototype in the public submission
+
+30 December 2026 · Project owner · Supersedes the publication boundary in D07
+
+The mock interview requires the implemented code and current Markdown in the linked GitHub repository. Keep the initial foundation commit and add the current implementation, firmware, tests and build scripts to main. Keep generated build folders and local dependencies out of Git. Review the setup instructions and results whenever the engine, sketch or scoring changes. Publishing source does not establish a hosted classroom release.

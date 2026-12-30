@@ -1,35 +1,29 @@
 # Requirements
 
-## Problem and evidence
-The project brief specifies a free, browser-based learning tool for school and college students, a one-month build and an interview demonstration. The [problem statement](../README.md) describes a plausible incident. Frequency, student demand and typical diagnosis time are unknown. A compiler check is technical evidence only.
+A school or college student should be able to explain why a rover missed its target and fix the next attempt without a kit. The [demo](../README.md) demonstrates a technical path. The pilot below will test whether it actually helps beginners.
 
-## Who can do what
-A guest can edit a local copy, run it, inspect the result and clear their own browser data. Bundled lessons are read-only. A teacher can open the same lesson independently. There are no accounts, shared grades or teacher access to a student's work. Anyone using the same browser profile can see retained projects. Offer a temporary session on shared devices. A compiler may process a submitted sketch only for its current request.
+## Functional requirements
 
-## First lab • Stop before the wall
-Use a virtual two-wheel car with a front ultrasonic sensor. Measure the gap from the front bumper, with the sensor flush to it. Start stationary on a straight lane. Test initial gaps of 50, 80 and 110 cm. For each case, approach and settle at 15–25 cm inclusive for 0.5 s within 10 simulated seconds. Require absolute speed below 1 cm/s during that interval. Contact fails immediately. A car that never moves times out. A broken build, missing sensor or echo timeout is an invalid run, never a passing score.
+| ID | Goal and current coverage | Acceptance check and recovery |
+|---|---|---|
+| F01 | Open a starter rover without signing in. Implemented. | A fresh session starts at 80 cm with a 4 cm threshold. Reset lesson restores the defaults and clears comparisons. |
+| F02 | Diagnose sensor wiring. Implemented for the Echo pin only. | Choose D5, D6 or Disconnect. The app must prevent simulation and explain the conflict or missing wire. Reconnect D10 to run. |
+| F03 | Run Arduino code. Implemented for presets and compatible HEX. | Changing the threshold selects its compiled program. Invalid HEX gives an error. Free-form source editing and compiler diagnostics are deferred. |
+| F04 | Inspect a stop. Implemented. | Use First brake to find the first recorded zero pair after motion. Gap, last sensor reading and commands belong to the same sample. Hide this jump if no brake was recorded. |
+| F05 | Compare outcomes across starts. Implemented. | Each complete run has three reports. After editing and rerunning, compare previous and current gaps. Cancelling must discard partial results. Late responses must never replace a new run. |
+| F06 | Save and reopen a complete project. Planned. | Future saves should restore the exact revision and traces, or preserve the last complete save on failure. Save sketch currently exports source only. |
 
-| ID | Student action and purpose | Given, when, then | Failure and recovery |
-|---|---|---|---|
-| F01 | Open a kit to begin without hardware | Given a new session, choosing the lab opens the car, pin map and editable starter sketch. | If the template fails to load, show Retry and keep any existing draft. |
-| F02 | Check the wiring to isolate a connection error | Given trigger D9 and echo D10 in the starter, selecting those pins highlights their sensor connections. A valid mapping permits Run. | Disconnect echo or assign it to a motor pin. Mark the conflict and block Run until repaired. |
-| F03 | Edit and run the sketch to control the car | Given valid wiring, Run freezes the inputs. Sensor pulses reach the controller and motor outputs change the simulated motion. | A syntax error shows a line and compiler message. Keep the text and never run the previous binary. |
-| F04 | Replay a failed stop to identify the cause | Given a completed run, select the first zero command after motion. The view shows time, sensed gap, actual gap, wheel commands and position from the same tick. | If the command never occurred, label it absent and show the final sample. A timeout with no echo has its own diagnosis. |
-| F05 | Rerun a change to see if it generalises | Given an edited threshold, run all three starts. Each row shows verdict, reason and final gap. Compare with the previous completed run. | Double-clicking Run starts one batch. Superseded results cannot overwrite a newer edit. Cancel leaves previous results labelled with their revision. |
-| F06 | Keep a local project to review after class | Given an explicit save, reloading restores that revision and its complete report. Clearing it removes its runs. | On a quota error keep the unsaved work in memory, show Save failed and allow retry or a temporary session. |
+## Scoring
+
+Test 50, 80 and 110 cm starting gaps independently. The rover must move, then remain below 1 cm/s for 500 ms within 10 simulated seconds. Its final front-bumper gap must be between 15 and 25 cm inclusive. Contact, an absent initial trigger or echo, sustained unequal wheel commands and timeout fail the case. Score the observed result from the [simulation trace](ARCHITECTURE.md). Never award a pass based on a filename or selected threshold.
 
 ## Acceptance walk-through
-Start F01 with the lesson's 4 cm threshold. Verify F02, run F03 and inspect F04. If the measured gap was already below 15 cm at the stop command, explain why the command came too late. Change to 20 cm, run F05 and inspect each result. If F06 is enabled, save and reopen. Expected outcomes depend on calibrating the model. Never assign verdicts by checking the threshold in the source.
 
-Additional recovery tests for the [request path](ARCHITECTURE.md)
-1. Lose the compiler reply. Retry the unchanged job with the same ID. Display at most one report.
-2. Start compilation and edit the code. Reject the late reply as stale. The new draft stays editable.
-3. Stop a controller that never returns. Show a time-limit message and permit Reset.
-4. Interrupt a local write between report and trace. Reopening must recover the prior complete revision.
-5. Launch in a second browser profile. The first profile's drafts must be absent. Attempt to change the bundled template and verify a fresh copy is unchanged.
+Use the 4 cm preset, inspect the first brake and repeat with 20 cm. Expect zero then three passes. Try a wiring fault and restore D10. Check the endpoint rules, such as a 15 cm pass and a 14.9 cm failure, with [the tests](../tests/engine.test.ts). Check cancellation, invalid files and delayed responses separately in a browser.
 
-## Quality and access targets
-These targets need measurements before any release claim.
+## Non-functional requirements
+
+The following are targets. Formal performance, accessibility and classroom measurements remain open. N03 and N04 depend on features outside the current prototype.
 
 | ID | Proposed target and why | Verification |
 |---|---|---|

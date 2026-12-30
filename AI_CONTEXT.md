@@ -1,17 +1,16 @@
 # Project context
 
-RoboForge is a working name for a free browser lab. School and college learners should be able to explain a failed robot run by matching a sensor reading to a motor command.
+The working prototype teaches one debugging task. A student watches a two-wheel rover stop too close, finds the first brake command, changes the distance and compares three runs. The teaching hypothesis is that seeing a sensor value beside the motor command helps a beginner explain a failure. A learner pilot is still pending.
 
-## Current task
-Start with [progress](docs/PROGRESS.md) and [F01–F05](docs/REQUIREMENTS.md). Check the proposed stopping lesson for contradictions. After the foundation snapshot, the first engineering task is the [D03](docs/DECISIONS.md) trial with two compiled sketches, synthetic echoes and measured motor outputs. Report evidence before expanding the editor.
+## Start here
 
-## Limits and open questions
-- Settled under D01 • Free student pilot and a one-month time budget. Git and Markdown for the foundation.
-- Proposed under D02–D05 • One kit, one stopping exercise, browser replay, optional local saves and adjustable motor profiles. No application stack has been approved or installed for this project. Read the [comparison](docs/TECH_STACK.md).
-- Unknown • Can the proposed board model deliver accurate echo timing? Do students struggle more with wiring or interpreting motion? What hardware is available in the first lab?
-- Deferred • General CAD, AI generation, arbitrary electrical simulation, accounts and collaboration. Check the [roadmap](docs/ROADMAP.md) before changing scope.
+Read the [demo](README.md), [progress](docs/PROGRESS.md) and [requirements](docs/REQUIREMENTS.md). Trace a run through [the workspace](src/main.tsx), [worker](src/worker.ts), [engine](src/engine.ts) and [sketch](firmware/StopLab/StopLab.ino). Run `npm test` and `npm run build` for a baseline.
 
-## Review prompt for a fresh session
-Read the requirements, architecture and progress. Trace F03 and F04 through a valid echo and a timeout. Identify any missing evidence or conflict with D03. Return a short review with file references. Do not edit files during this review.
+## Current limits and next checks
 
-Follow [AGENTS.md](AGENTS.md). Refresh this handover when the task changes.
+- D03 passed for the starter programs. D06 and D07 describe the local execution model and student views. D08 updates what the public repository contains.
+- F01–F05 cover the starter lesson. F02 is one wiring exercise. F03 uses bundled firmware or compatible HEX. F06 remains a proposal. There is no hosted compiler, database, account system or general electrical solver.
+- Next, exercise a separately compiled Uno sketch, test cancellation and stale replies, and check intermittent sensor loss after a good echo. Keep the sensor estimate separate from the physical gap.
+- Observe whether a first-time learner can find the first brake and repair D10 without help. Record measurements separately from assumptions.
+
+Follow [AGENTS.md](AGENTS.md) and the [verification checklist](docs/BEST_PRACTICES.md). Keep the next change small enough to demonstrate with one successful run and one failure.

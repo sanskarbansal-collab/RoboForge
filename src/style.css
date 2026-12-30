@@ -1,0 +1,796 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #1e2946;
+  background: #f8f9fc;
+  --line: #dce1ec;
+  --blue: #443fbe;
+  --dim: #53617b;
+  --tint: #f0f0ff;
+}
+button,
+select,
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 9px;
+  text-decoration: none;
+  background: transparent;
+  padding: 9px;
+}
+button:hover,
+a:hover {
+  background: #edf0fa;
+}
+button:disabled,
+input:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ef9427;
+  outline-offset: 3px;
+}
+button svg,
+.feedback svg {
+  flex-shrink: 0;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+header,
+.logo,
+nav,
+main,
+.label,
+.step,
+.picks,
+.number,
+.ends,
+.scoreTitle,
+.result,
+.hud,
+.gauge,
+.player,
+.feedback,
+.files,
+.custom {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 68px;
+  background: #3935a2;
+  color: #fff;
+  padding: 0 25px;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.logo {
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 780;
+  gap: 10px;
+}
+nav {
+  gap: 5px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+nav button,
+.help {
+  padding: 11px 18px;
+  font-size: 15px;
+  color: #eeefff;
+}
+header button:hover {
+  background: #ffffff20;
+}
+nav button[aria-pressed='true'] {
+  background: white;
+  color: #3935a2;
+}
+.help {
+  border: 1px solid #ffffff60;
+}
+main {
+  align-items: stretch;
+  height: calc(100dvh - 68px);
+  min-height: 570px;
+}
+aside {
+  width: clamp(305px, 26vw, 370px);
+  background: white;
+  flex: none;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.mission,
+.controls,
+.scores {
+  padding: 24px clamp(18px, 2vw, 31px);
+  border-bottom: 1px solid var(--line);
+}
+.label {
+  gap: 7px;
+  color: #433fbd;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  font-weight: 700;
+}
+h1,
+h2 {
+  font-size: clamp(22px, 1.85vw, 28px);
+  letter-spacing: -0.8px;
+  line-height: 1.16;
+  margin: 10px 0;
+}
+p {
+  line-height: 1.48;
+  color: var(--dim);
+  font-size: 15px;
+  margin: 0;
+}
+.mission strong {
+  color: #116942;
+}
+.step {
+  font-weight: 650;
+  font-size: 15px;
+  gap: 9px;
+  letter-spacing: -0.2px;
+}
+.step b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: #eaeaff;
+  color: var(--blue);
+  font-size: 14px;
+}
+.picks {
+  gap: 7px;
+  margin: 14px 0 26px;
+}
+.picks button,
+.number button,
+select,
+.files a,
+.files button,
+.restart,
+.custom button {
+  background: white;
+  border: 1px solid #ccd3e0;
+  box-shadow: 0 2px 0 #e1e5ee;
+}
+.picks button {
+  flex: 1;
+  padding: 11px 4px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.picks button:hover,
+.number button:hover,
+.files button:hover,
+.files a:hover,
+.custom button:hover,
+.restart:hover {
+  background: #f5f6fd;
+}
+.picks button[aria-pressed='true'] {
+  color: #3934ac;
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+  background: var(--tint);
+}
+.number,
+.ends,
+.scoreTitle,
+.result,
+.custom {
+  justify-content: space-between;
+}
+.number {
+  margin: 17px 0 5px;
+}
+.number button {
+  width: 41px;
+  height: 39px;
+  color: var(--blue);
+}
+.number output {
+  font-size: 30px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+.number output span {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+input[type='range'] {
+  accent-color: var(--blue);
+  width: 100%;
+  cursor: pointer;
+  height: 25px;
+  margin: 0;
+}
+.ends,
+.small,
+.past {
+  font-size: 13px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.small {
+  text-align: center;
+  line-height: 1.4;
+}
+.go {
+  margin: 22px 0 12px;
+  width: 100%;
+  background: var(--blue);
+  color: white;
+  border-radius: 11px;
+  padding: 14px;
+  box-shadow: 0 3px 0 #302a93;
+  font-size: 17px;
+}
+.go:hover {
+  background: #3630ae;
+}
+.scoreTitle {
+  margin-bottom: 9px;
+}
+.scoreTitle span {
+  font-size: 13px;
+  color: var(--dim);
+}
+.result {
+  text-align: left;
+  width: 100%;
+  gap: 4px;
+  padding: 12px 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.result[aria-pressed='true'] {
+  background: #eef0ff;
+  color: #3934ac;
+}
+.result strong {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.correct,
+.success {
+  color: #0d7047;
+}
+.incorrect,
+.problem {
+  color: #b63516;
+}
+.past {
+  margin-left: auto;
+}
+.scores {
+  border: 0;
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  overflow: auto;
+}
+.scene {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  background: #c9e9ff;
+  overflow: hidden;
+}
+.landscape {
+  position: absolute;
+  inset: 0;
+}
+.landscape svg {
+  display: block;
+}
+.hud {
+  position: absolute;
+  left: 23px;
+  right: 23px;
+  top: 22px;
+  gap: 12px;
+  pointer-events: none;
+}
+.gauge,
+.hud button {
+  background: #ffffffed;
+  box-shadow: 0 2px 0 #21497526;
+  padding: 10px 15px;
+  border-radius: 12px;
+  gap: 11px;
+  color: #27476a;
+}
+.gauge svg {
+  color: #414b9b;
+}
+.gauge div {
+  font-size: 13px;
+}
+.gauge strong {
+  display: block;
+  color: #1b2c4c;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  min-width: 82px;
+}
+.hud button {
+  margin-left: auto;
+  pointer-events: auto;
+  padding: 12px;
+}
+.hud button:hover {
+  background: #edf2ff;
+}
+.player {
+  gap: 13px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+.player input {
+  flex: 1;
+  min-width: 0;
+}
+.player span {
+  font-size: 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.player select {
+  background: white;
+  font-size: 14px;
+}
+.circle {
+  background: #ebeaff;
+  color: #3934a8;
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  flex: none;
+}
+.feedback {
+  font-size: 15px;
+  gap: 12px;
+  padding: 14px 25px;
+  line-height: 1.45;
+  min-height: 70px;
+  color: #343f5f;
+  background: #fafaff;
+}
+.feedback > svg {
+  color: #a15f00;
+  fill: #ffdb72;
+}
+.feedback.won {
+  background: #effbf5;
+}
+.feedback.won > svg {
+  color: #08744b;
+  fill: none;
+}
+.feedback button {
+  flex: none;
+  margin-left: auto;
+  color: var(--blue);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wide aside {
+  display: none;
+}
+.toolview {
+  padding: 32px 5%;
+  width: min(100%, 920px);
+  margin-inline: auto;
+}
+.toolview h2 {
+  margin: 0 0 10px;
+}
+.breadboard {
+  margin: 24px 0;
+  padding: 16px;
+  background:
+    radial-gradient(#cfd5e6 1px, transparent 1.4px) 0 0/15px 15px,
+    #f5f7fb;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.breadboard svg {
+  display: block;
+  max-height: 340px;
+  width: 100%;
+}
+.toolview .picks {
+  max-width: 480px;
+  margin-bottom: 14px;
+}
+pre {
+  padding: 13px 0;
+  background: #212842;
+  color: #e1eaff;
+  font:
+    14px/1.65 ui-monospace,
+    monospace;
+  border-radius: 12px;
+  overflow: auto;
+}
+pre span {
+  display: block;
+  min-width: max-content;
+  padding-right: 10px;
+}
+pre em {
+  display: inline-block;
+  width: 42px;
+  margin-right: 16px;
+  text-align: right;
+  color: #b5c2e2;
+  font-style: normal;
+  user-select: none;
+}
+.current {
+  background: #3c4667;
+  color: #ffe27a;
+}
+.files,
+.custom {
+  gap: 12px;
+  margin: 19px 0;
+}
+.custom span,
+h3 {
+  overflow-wrap: anywhere;
+}
+.files button,
+.files a,
+.custom button {
+  font-size: 14px;
+}
+dialog {
+  color: inherit;
+  width: min(92vw, 480px);
+  border: 0;
+  border-radius: 16px;
+  line-height: 1.5;
+  padding: 25px 30px;
+}
+dialog::backdrop {
+  background: #14194477;
+}
+dialog .close {
+  float: right;
+}
+li {
+  margin: 10px 0;
+}
+ol {
+  padding-left: 22px;
+}
+details {
+  margin-bottom: 24px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+}
+@media (min-width: 901px) and (max-height: 830px) {
+  .mission,
+  .controls,
+  .scores {
+    padding: 16px 20px;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 6px 0;
+  }
+  .mission p {
+    font-size: 14px;
+  }
+  .step {
+    font-size: 14px;
+  }
+  .picks {
+    margin: 11px 0 18px;
+  }
+  .picks button {
+    padding: 9px 3px;
+  }
+  .number {
+    margin: 11px 0 3px;
+  }
+  .go {
+    margin: 12px 0 10px;
+    padding: 12px;
+  }
+  .result {
+    padding: 8px;
+  }
+  .scoreTitle {
+    margin-bottom: 5px;
+  }
+  .player {
+    padding-block: 11px;
+  }
+  .feedback {
+    min-height: 60px;
+    padding-block: 9px;
+  }
+  .hud {
+    top: 14px;
+  }
+}
+@media (max-width: 1000px) {
+  nav button {
+    padding-inline: 10px;
+  }
+  header {
+    padding: 0 14px;
+  }
+  .logo {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .help {
+    padding: 10px;
+  }
+  .feedback {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .feedback div {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+@media (max-width: 900px) {
+  header {
+    height: auto;
+    min-height: 59px;
+    flex-wrap: wrap;
+    padding: 8px 15px;
+  }
+  main {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  aside {
+    display: contents;
+  }
+  .mission {
+    order: 1;
+    background: white;
+    padding: 12px 18px;
+  }
+  .work {
+    order: 2;
+    flex: auto;
+    overflow: visible;
+  }
+  .label {
+    display: none;
+  }
+  .mission h1 {
+    font-size: 21px;
+    margin: 0 0 5px;
+  }
+  .mission p {
+    font-size: 14px;
+  }
+  .scene {
+    min-height: 0;
+    flex: none;
+    height: 53vw;
+  }
+  .controls,
+  .scores {
+    order: 3;
+    background: white;
+    padding: 18px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 28px;
+  }
+  .controls .picks {
+    grid-column: 1;
+    grid-row: 2/4;
+    margin: 0;
+  }
+  .controls .step:nth-of-type(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .controls .number,
+  .controls input,
+  .controls .ends,
+  .controls .custom {
+    grid-column: 2;
+    margin: 0;
+  }
+  .controls .go {
+    grid-row: 4;
+    grid-column: 1;
+    margin: 0;
+  }
+  .controls .small,
+  .controls .problem {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  .controls .ends {
+    grid-row: 4;
+    align-self: start;
+  }
+  .controls input {
+    grid-row: 3;
+  }
+  .player {
+    padding: 7px 16px;
+    gap: 8px;
+  }
+  .feedback {
+    min-height: 50px;
+    padding: 10px 16px;
+  }
+  .hud {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    gap: 6px;
+  }
+  .gauge {
+    padding: 6px 9px;
+  }
+  .gauge div {
+    font-size: 12px;
+  }
+  .gauge strong {
+    font-size: 14px;
+    min-width: 61px;
+  }
+  .wide .scene {
+    height: 68vw;
+  }
+  .wide .controls,
+  .wide .mission,
+  .wide .scores {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  nav {
+    position: static;
+    transform: none;
+    order: 3;
+    width: 100%;
+    margin-top: 6px;
+  }
+  nav button {
+    flex: 1;
+    font-size: 13px;
+    gap: 6px;
+    padding: 9px 4px;
+  }
+  .help {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .logo svg {
+    width: 32px;
+    height: 32px;
+  }
+  .controls {
+    display: block;
+    padding: 14px 18px;
+  }
+  .controls .picks {
+    margin: 10px 0 17px;
+  }
+  .controls .go {
+    margin: 12px 0 10px;
+  }
+  .controls .number {
+    margin: 8px 0 0;
+  }
+  .controls .step {
+    font-size: 14px;
+  }
+  .scene {
+    height: 61vw;
+  }
+  .hud {
+    top: 7px;
+    left: 8px;
+    right: 8px;
+  }
+  .gauge svg {
+    display: none;
+  }
+  .gauge strong {
+    display: inline;
+    margin-left: 4px;
+    font-size: 12px;
+  }
+  .gauge {
+    border-radius: 7px;
+    padding: 6px;
+  }
+  .hud button {
+    padding: 6px;
+  }
+  .player {
+    gap: 6px;
+    padding: 7px 10px;
+  }
+  .player select {
+    width: 62px;
+    padding: 6px 3px;
+  }
+  .player .circle {
+    width: 34px;
+    height: 34px;
+  }
+  .feedback button {
+    padding: 0;
+  }
+  .feedback {
+    font-size: 13px;
+  }
+  .toolview {
+    padding: 18px 14px;
+  }
+  .breadboard {
+    padding: 2px;
+  }
+  pre {
+    font-size: 12px;
+  }
+  .files {
+    flex-wrap: wrap;
+  }
+}
