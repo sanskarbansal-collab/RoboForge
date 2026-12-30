@@ -1,6 +1,6 @@
-# RoboForge
+# Sketchlane
 
-**Can you get a rover to stop 20 cm from a wall?** RoboForge is a browser lab for school and college students. Run an Arduino program, pause when the wheels stop and see what the distance sensor reported. Change one setting and test the same program from three starting points.
+**Can you get a rover to stop 20 cm from a wall?** Sketchlane is a browser lab for school and college students. Run an Arduino program, pause when the wheels stop and see what the distance sensor reported. Change one setting and test the same program from three starting points.
 
 The first working lesson is **Stop before the wall**. The target is the striped zone, 15–25 cm from the wall. You can try it without an Arduino, a user account or an online compiler.
 
@@ -9,8 +9,8 @@ The first working lesson is **Stop before the wall**. The target is the striped 
 Use Node.js 22.18.0 or newer and npm. The repository includes the compiled starter programs.
 
 ```sh
-git clone https://github.com/sanskarbansal-collab/RoboForge.git
-cd RoboForge
+git clone https://github.com/sanskarbansal-collab/Sketchlane.git
+cd Sketchlane
 npm ci
 npm run dev
 ```
@@ -50,7 +50,7 @@ These are simulated results from [the engine tests](tests/engine.test.ts). The d
 | `npm test` | Runs the engine tests and prints the six reference stops |
 | `npm run build` | Checks TypeScript and builds the web app in `dist/` |
 | `npm run preview` | Serves that build locally |
-| `node scripts/offline.mjs` | After building, creates `dist/RoboForge.html` for offline use in a browser |
+| `node scripts/offline.mjs` | After building, creates `dist/Sketchlane.html` for offline use in a browser |
 
 To try a different program, compile it for an Arduino Uno and choose **Code → Load HEX**. Use basic Intel HEX without a bootloader and the same pins and Timer0 setup. The file stays in the browser. To regenerate the bundled programs, install Arduino CLI and the `arduino:avr` core, then run `npm run firmware`. The [build script](scripts/build-firmware.mjs) also accepts an `ARDUINO_CLI` executable path.
 

@@ -15,7 +15,7 @@ const bundled =
   '/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli'
 const cli =
   process.env.ARDUINO_CLI || (existsSync(bundled) ? bundled : 'arduino-cli')
-const root = mkdtempSync(join(tmpdir(), 'roboforge-'))
+const root = mkdtempSync(join(tmpdir(), 'sketchlane-'))
 const sketch = join(root, 'StopLab')
 const build = join(root, 'build')
 const source = readFileSync('firmware/StopLab/StopLab.ino', 'utf8')

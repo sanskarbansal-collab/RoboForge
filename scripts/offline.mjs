@@ -40,4 +40,4 @@ if (
   html.includes('src="/assets/')
 )
   throw Error('Incomplete offline assets')
-writeFileSync('dist/RoboForge.html', html)
+writeFileSync('dist/Sketchlane.html', html)

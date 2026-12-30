@@ -221,7 +221,7 @@ function App() {
       <header>
         <div className="logo">
           <Mark />
-          RoboForge
+          Sketchlane
         </div>
         <nav aria-label="Lab views">
           {(Object.keys(tabs) as Tab[]).map((t) => (

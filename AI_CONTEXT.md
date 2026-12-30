@@ -1,6 +1,6 @@
 # Project context
 
-The working prototype teaches one debugging task. A student watches a two-wheel rover stop too close, finds the first brake command, changes the distance and compares three runs. The teaching hypothesis is that seeing a sensor value beside the motor command helps a beginner explain a failure. A learner pilot is still pending.
+Sketchlane is the current working name. The prototype teaches one debugging task. A student watches a two-wheel rover stop too close, finds the first brake command, changes the distance and compares three runs. The teaching hypothesis is that seeing a sensor value beside the motor command helps a beginner explain a failure. A learner pilot is still pending.
 
 ## Start here
 

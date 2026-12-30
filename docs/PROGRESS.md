@@ -2,6 +2,8 @@
 
 ## 30 December 2026 · Working prototype
 
+The project uses **Sketchlane** as its working name across the app, repository and offline build.
+
 The public submission now includes the source, Arduino sketch, precompiled programs, test suite and build scripts alongside the ten foundation documents. [D08](DECISIONS.md) records the change in scope. The initial documentation snapshot remains in Git history.
 
 ### What runs
